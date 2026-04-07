@@ -9,6 +9,7 @@ import doctorsSeed from './data/doctorsSeed.js'
 import authRoutes from './routes/authRoutes.js'
 import doctorRoutes from './routes/doctorRoutes.js'
 import appointmentRoutes from './routes/appointmentRoutes.js'
+import retinopathyRoutes from './routes/retinopathyRoutes.js'
 
 dotenv.config()
 
@@ -30,6 +31,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/doctors', doctorRoutes)
 app.use('/api/appointments', appointmentRoutes)
+app.use('/api/retinopathy', retinopathyRoutes)
 
 const seedDoctorsIfNeeded = async () => {
   const doctorCount = await Doctor.countDocuments()

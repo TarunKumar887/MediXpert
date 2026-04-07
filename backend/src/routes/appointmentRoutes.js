@@ -89,6 +89,12 @@ router.patch('/:id/cancel', authMiddleware, async (req, res) => {
       return res.status(404).json({ message: 'Appointment not found.' })
     }
 
+    if (appointment.status === 'Checked' || appointment.retinopathyAnalysis?.prescription) {
+      return res.status(400).json({
+        message: 'This appointment has already been checked by the doctor and cannot be cancelled.',
+      })
+    }
+
     appointment.status = 'Cancelled'
     await appointment.save()
 

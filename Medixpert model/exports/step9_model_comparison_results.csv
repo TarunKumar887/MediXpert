@@ -1,0 +1,3 @@
+model,best_val_acc,test_acc,test_precision_weighted,test_recall_weighted,test_f1_weighted
+efficientnet_b0,1.0,1.0,1.0,1.0,1.0
+resnet50,1.0,1.0,1.0,1.0,1.0

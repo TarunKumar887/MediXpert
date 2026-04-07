@@ -2,6 +2,7 @@ import React, { useContext, useState } from 'react'
 import { assets } from '../assets/assets'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import SafeImage from './SafeImage'
 
 const Navabar = () => {
   const navigate = useNavigate()
@@ -81,8 +82,9 @@ const Navabar = () => {
                   </svg>
                 </div>
               ) : (
-                <img
+                <SafeImage
                   src={currentUser?.image}
+                  fallbackSrc={assets.profile_pic}
                   alt={currentUser?.name || 'Profile'}
                   className='h-9 w-9 rounded-full border border-blue-100 object-cover'
                 />
@@ -187,8 +189,9 @@ const Navabar = () => {
         {isLoggedIn || isDoctorLoggedIn || isAdminLoggedIn ? (
           <div className='mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm text-gray-700'>
             {!isAdminLoggedIn && !isDoctorLoggedIn && (
-              <img
+              <SafeImage
                 src={currentUser?.image}
+                fallbackSrc={assets.profile_pic}
                 alt={currentUser?.name || 'Profile'}
                 className='mb-3 h-14 w-14 rounded-full border border-blue-100 object-cover'
               />

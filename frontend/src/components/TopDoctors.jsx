@@ -1,6 +1,8 @@
 import React, {useContext} from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext';
+import { assets } from '../assets/assets'
+import SafeImage from './SafeImage'
 
 const TopDoctors = () => {
 
@@ -22,7 +24,7 @@ const TopDoctors = () => {
                     </svg>
                     Best in field
                  </div>
-                 <img className='bg-blue-50' src={item.image} alt="" />
+                 <SafeImage className='bg-blue-50' src={item.image} fallbackSrc={assets.profile_pic} alt={item.name || 'Doctor'} />
                </div>
                <div className='flex flex-col items-center p-4 text-center'>
                 <div className='flex items-center justify-center gap-2 text-sm text-center text-green-500'>

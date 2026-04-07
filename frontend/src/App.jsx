@@ -11,6 +11,7 @@ import MyAppointments from './pages/MyAppointments'
 import Appointment from './pages/Appointment'
 import Admin from './pages/Admin'
 import AppointmentsPortal from './pages/AppointmentsPortal'
+import RetinopathyCheck from './pages/RetinopathyCheck'
 import Navabar from './components/Navabar'
 import Footer from './components/Footer'
 
@@ -29,6 +30,7 @@ const App = () => {
         <Route path='/doctor-profile' element={<DoctorProfile />}/>
         <Route path='/my-appointments' element={<MyAppointments />}/>
         <Route path='/appointments' element={<AppointmentsPortal />}/>
+        <Route path='/appointments/:appointmentId/retinopathy' element={<RetinopathyCheck />}/>
         <Route path='/appointment/:docId' element={<Appointment />}/>
         <Route path='/admin' element={<Admin />}/>
       </Routes>

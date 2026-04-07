@@ -1,0 +1,34 @@
+{
+  "model_name": "resnet50",
+  "num_classes": 5,
+  "class_names": [
+    "No DR",
+    "Mild DR",
+    "Moderate DR",
+    "Severe DR",
+    "Proliferative DR"
+  ],
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "source_checkpoint": "C:\\Users\\Dell\\Desktop\\Vedant\\DibeticRetinopathy\\Medixpert\\checkpoints\\best_model_step8.pth",
+  "exported_files": [
+    "dr_model_step8_weights.pth",
+    "dr_model_step8_scripted.pt"
+  ]
+}

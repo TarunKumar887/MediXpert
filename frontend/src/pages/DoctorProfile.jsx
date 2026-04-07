@@ -1,6 +1,8 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import { assets } from '../assets/assets'
+import SafeImage from '../components/SafeImage'
 
 const MAX_PROFILE_IMAGE_SIZE_BYTES = 3 * 1024 * 1024
 
@@ -149,8 +151,9 @@ const DoctorProfile = () => {
           </p>
 
           <div className='mt-8 flex items-center gap-5 rounded-3xl bg-white/10 p-5'>
-            <img
+            <SafeImage
               src={profileForm.image}
+              fallbackSrc={assets.profile_pic}
               alt={profileForm.name || 'Doctor'}
               className='h-24 w-24 rounded-full border-4 border-white/30 object-cover'
             />
@@ -194,8 +197,9 @@ const DoctorProfile = () => {
             <label className='block text-sm font-medium text-gray-700'>
               Profile image
               <div className='mt-3 flex flex-col gap-4 rounded-3xl border border-dashed border-gray-300 p-4 sm:flex-row sm:items-center'>
-                <img
+                <SafeImage
                   src={profileForm.image}
+                  fallbackSrc={assets.profile_pic}
                   alt='Doctor preview'
                   className='h-20 w-20 rounded-full border border-gray-200 object-cover'
                 />

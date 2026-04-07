@@ -1,0 +1,18 @@
+[
+  {
+    "model": "efficientnet_b0",
+    "best_val_acc": 1.0,
+    "test_acc": 1.0,
+    "test_precision_weighted": 1.0,
+    "test_recall_weighted": 1.0,
+    "test_f1_weighted": 1.0
+  },
+  {
+    "model": "resnet50",
+    "best_val_acc": 1.0,
+    "test_acc": 1.0,
+    "test_precision_weighted": 1.0,
+    "test_recall_weighted": 1.0,
+    "test_f1_weighted": 1.0
+  }
+]

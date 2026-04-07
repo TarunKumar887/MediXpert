@@ -1,10 +1,20 @@
-import React, { useContext, useMemo } from 'react'
+import React, { useContext, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import { assets } from '../assets/assets'
+import SafeImage from '../components/SafeImage'
 
 const AppointmentsPortal = () => {
   const navigate = useNavigate()
-  const { allAppointments, currentDoctor, isDoctorLoggedIn, isAdminLoggedIn } = useContext(AppContext)
+  const { allAppointments, currentDoctor, isDoctorLoggedIn, isAdminLoggedIn, refreshAllAppointments } = useContext(AppContext)
+
+  useEffect(() => {
+    if (!isAdminLoggedIn && !isDoctorLoggedIn) {
+      return
+    }
+
+    void refreshAllAppointments()
+  }, [isAdminLoggedIn, isDoctorLoggedIn, refreshAllAppointments])
 
   const visibleAppointments = useMemo(() => {
     if (isAdminLoggedIn) {
@@ -62,12 +72,20 @@ const AppointmentsPortal = () => {
             {visibleAppointments.map((appointment) => (
               <div
                 key={appointment.id}
-                className='grid gap-6 rounded-3xl border border-gray-200 p-6 shadow-sm lg:grid-cols-[180px_1fr]'
+                onClick={() => {
+                  if (!isAdminLoggedIn) {
+                    navigate(`/appointments/${appointment.id}/retinopathy`)
+                  }
+                }}
+                className={`grid gap-6 rounded-3xl border border-gray-200 p-6 shadow-sm lg:grid-cols-[180px_1fr] ${
+                  isAdminLoggedIn ? '' : 'cursor-pointer transition hover:border-primary hover:shadow-md'
+                }`}
               >
                 <div className='overflow-hidden rounded-2xl bg-blue-50'>
-                  <img
+                  <SafeImage
                     className='h-full w-full object-cover object-top'
                     src={appointment.doctorImage}
+                    fallbackSrc={assets.profile_pic}
                     alt={appointment.doctorName}
                   />
                 </div>
@@ -128,13 +146,29 @@ const AppointmentsPortal = () => {
                       )}
                     </p>
                     {appointment.eyeReport?.type?.startsWith('image/') && (
-                      <img
+                      <SafeImage
                         src={appointment.eyeReport.url}
+                        fallbackSrc={assets.upload_area}
                         alt={appointment.eyeReport.name}
                         className='mt-4 h-40 w-full rounded-2xl border border-blue-100 object-cover sm:w-64'
                       />
                     )}
                   </div>
+
+                  {!isAdminLoggedIn && (
+                    <div>
+                      <button
+                        type='button'
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          navigate(`/appointments/${appointment.id}/retinopathy`)
+                        }}
+                        className='rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition hover:scale-[1.02]'
+                      >
+                        Check Diabetic Retinopathy
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

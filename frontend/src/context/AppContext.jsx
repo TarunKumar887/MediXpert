@@ -80,6 +80,7 @@ const mapAppointment = (appointment) => {
     patientEmail: appointment.patientEmail,
     patientPhone: appointment.patientPhone,
     eyeReport: appointment.eyeReport || null,
+    retinopathyAnalysis: appointment.retinopathyAnalysis || null,
   }
 }
 
@@ -487,6 +488,15 @@ const AppContextProvider = ({ children }) => {
     }
   }
 
+  const refreshMyAppointments = async () => {
+    const token = localStorage.getItem(PATIENT_TOKEN_KEY)
+    await loadMyAppointments(token || '')
+  }
+
+  const refreshAllAppointments = async () => {
+    await loadAllAppointments()
+  }
+
   const addDoctor = async (doctorData) => {
     const templateDoctor = doctors[0] || seedDoctors[0]
     const payload = {
@@ -575,6 +585,8 @@ const AppContextProvider = ({ children }) => {
     saveCurrentDoctorProfile,
     bookAppointment,
     cancelAppointment,
+    refreshMyAppointments,
+    refreshAllAppointments,
     addDoctor,
     removeDoctor,
   }

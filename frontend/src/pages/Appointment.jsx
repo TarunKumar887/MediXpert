@@ -1,6 +1,8 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import { assets } from '../assets/assets'
+import SafeImage from '../components/SafeImage'
 
 const MAX_REPORT_SIZE_BYTES = 5 * 1024 * 1024
 
@@ -176,7 +178,7 @@ const Appointment = () => {
                 Best in field
               </div>
             )}
-            <img className='h-[420px] w-full rounded-3xl object-cover object-top' src={doctor.image} alt={doctor.name} />
+            <SafeImage className='h-[420px] w-full rounded-3xl object-cover object-top' src={doctor.image} fallbackSrc={assets.profile_pic} alt={doctor.name} />
           </div>
         </div>
 
@@ -406,8 +408,9 @@ const Appointment = () => {
                         {eyeReport.type.startsWith('image/') ? 'Image' : 'PDF'}
                       </p>
                       {eyeReport.type.startsWith('image/') && (
-                        <img
+                        <SafeImage
                           src={eyeReport.url}
+                          fallbackSrc={assets.upload_area}
                           alt='Eye report preview'
                           className='mt-4 h-40 w-full rounded-2xl border border-blue-100 object-cover sm:w-56'
                         />
@@ -546,7 +549,7 @@ const Appointment = () => {
               className='cursor-pointer overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg'
             >
               <div className='bg-gradient-to-br from-blue-50 to-white p-4'>
-                <img className='h-56 w-full rounded-2xl object-cover object-top' src={item.image} alt={item.name} />
+                <SafeImage className='h-56 w-full rounded-2xl object-cover object-top' src={item.image} fallbackSrc={assets.profile_pic} alt={item.name} />
               </div>
               <div className='p-5'>
                 <h3 className='text-lg font-semibold text-gray-900'>{item.name}</h3>

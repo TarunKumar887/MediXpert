@@ -1,7 +1,8 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
-import { specialityData } from '../assets/assets'
+import { assets, specialityData } from '../assets/assets'
+import SafeImage from '../components/SafeImage'
 
 const PAGE_SIZE = 6
 
@@ -80,7 +81,7 @@ const Doctors = () => {
                     : 'border-gray-200 text-gray-600 hover:border-primary hover:text-primary'
                 }`}
               >
-                <img className='h-10 w-10 rounded-full bg-blue-50 p-2' src={item.image} alt={item.speciality} />
+                <SafeImage className='h-10 w-10 rounded-full bg-blue-50 p-2' src={item.image} fallbackSrc={assets.upload_icon} alt={item.speciality} />
                 <span>{item.speciality}</span>
               </button>
             ))}
@@ -107,7 +108,7 @@ const Doctors = () => {
 
           <section>
             <div className='mb-5 flex items-center gap-4'>
-              <img className='h-14 w-14 rounded-2xl bg-blue-50 p-3' src={specialityData[0].image} alt='Ophthalmologist' />
+              <SafeImage className='h-14 w-14 rounded-2xl bg-blue-50 p-3' src={specialityData[0].image} fallbackSrc={assets.upload_icon} alt='Ophthalmologist' />
               <div>
                 <h3 className='text-2xl font-semibold text-gray-900'>{speciality || specialityData[0].speciality}</h3>
                 <p className='text-sm text-gray-600'>
@@ -133,9 +134,10 @@ const Doctors = () => {
                           Best in field
                         </div>
                       )}
-                      <img
+                      <SafeImage
                         className='h-64 w-full rounded-2xl object-cover object-top'
                         src={doctor.image}
+                        fallbackSrc={assets.profile_pic}
                         alt={doctor.name}
                       />
                     </div>

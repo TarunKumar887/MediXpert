@@ -1,6 +1,8 @@
 import React, { useContext, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import { assets } from '../assets/assets'
+import SafeImage from '../components/SafeImage'
 
 const PAGE_SIZE = 4
 const MAX_IMAGE_DIMENSION = 1200
@@ -363,8 +365,9 @@ const Admin = () => {
             {previewImage && (
               <div className='mt-2 flex items-center gap-4'>
                 <span className='text-sm font-medium text-gray-700'>Preview</span>
-                <img
+                <SafeImage
                   src={previewImage}
+                  fallbackSrc={assets.profile_pic}
                   alt='Doctor preview'
                   className='h-16 w-16 rounded-full object-cover border border-gray-200'
                 />
@@ -464,8 +467,9 @@ const Admin = () => {
               >
                 <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
                   <div className='flex gap-4'>
-                    <img
+                    <SafeImage
                       src={doctor.image}
+                      fallbackSrc={assets.profile_pic}
                       alt={doctor.name}
                       className='h-20 w-20 rounded-2xl bg-blue-50 object-cover object-top'
                     />
@@ -564,8 +568,9 @@ const Admin = () => {
                           </p>
 
                           {appointment.eyeReport?.type?.startsWith('image/') && (
-                            <img
+                            <SafeImage
                               src={appointment.eyeReport.url}
+                              fallbackSrc={assets.upload_area}
                               alt={appointment.eyeReport.name}
                               className='mt-4 h-32 w-full rounded-2xl border border-blue-100 object-cover sm:w-56'
                             />

@@ -18,6 +18,18 @@ const appointmentSchema = new mongoose.Schema(
       type: { type: String },
       url: { type: String },
     },
+    retinopathyAnalysis: {
+      predictedIndex: { type: Number },
+      predictedClass: { type: String },
+      confidence: { type: Number },
+      probabilities: [{ className: String, probability: Number }],
+      classNames: [{ type: String }],
+      inputShape: [{ type: Number }],
+      sourceName: { type: String },
+      analyzedAt: { type: Date },
+      prescription: { type: String },
+      prescribedAt: { type: Date },
+    },
     status: { type: String, default: 'pending' },
   },
   { timestamps: true }

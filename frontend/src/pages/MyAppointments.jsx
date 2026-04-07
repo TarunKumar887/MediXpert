@@ -1,11 +1,35 @@
-import React, { useContext, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import { assets } from '../assets/assets'
+import SafeImage from '../components/SafeImage'
+
+const formatPrescriptionTime = (dateValue) =>
+  new Date(dateValue).toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  })
+
+const formatPrescriptionDate = (dateValue) =>
+  new Date(dateValue).toLocaleDateString('en-US', {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+  })
 
 const MyAppointments = () => {
   const navigate = useNavigate()
-  const { appointments, isLoggedIn, cancelAppointment } = useContext(AppContext)
+  const { appointments, isLoggedIn, cancelAppointment, refreshMyAppointments } = useContext(AppContext)
   const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      return
+    }
+
+    void refreshMyAppointments()
+  }, [isLoggedIn, refreshMyAppointments])
 
   if (!isLoggedIn) {
     return (
@@ -38,6 +62,18 @@ const MyAppointments = () => {
         ? `Appointment cancelled. Only 50% of the paid fees will be returned to you (₹${refundAmount}).`
         : result.message
     )
+  }
+
+  const canCancelAppointment = (appointment) => {
+    if (appointment.status === 'Cancelled' || appointment.status === 'Checked') {
+      return false
+    }
+
+    if (appointment.retinopathyAnalysis?.prescription) {
+      return false
+    }
+
+    return true
   }
 
   return (
@@ -74,9 +110,10 @@ const MyAppointments = () => {
                 className='grid gap-6 rounded-3xl border border-gray-200 p-6 shadow-sm lg:grid-cols-[180px_1fr]'
               >
                 <div className='overflow-hidden rounded-2xl bg-blue-50'>
-                  <img
+                  <SafeImage
                     className='h-full w-full object-cover object-top'
                     src={appointment.doctorImage}
+                    fallbackSrc={assets.profile_pic}
                     alt={appointment.doctorName}
                   />
                 </div>
@@ -135,8 +172,9 @@ const MyAppointments = () => {
                       )}
                     </p>
                     {appointment.eyeReport?.type?.startsWith('image/') && (
-                      <img
+                      <SafeImage
                         src={appointment.eyeReport.url}
+                        fallbackSrc={assets.upload_area}
                         alt={appointment.eyeReport.name}
                         className='mt-4 h-40 w-full rounded-2xl border border-blue-100 object-cover sm:w-64'
                       />
@@ -146,7 +184,21 @@ const MyAppointments = () => {
                     )}
                   </div>
 
-                  {appointment.status !== 'Cancelled' && (
+                  {appointment.retinopathyAnalysis?.prescription && (
+                    <div className='rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-gray-700'>
+                      <p className='text-xs uppercase tracking-wide text-emerald-700'>Doctor Prescription</p>
+                      <p className='mt-2 whitespace-pre-wrap leading-6 text-gray-800'>
+                        {appointment.retinopathyAnalysis.prescription}
+                      </p>
+                      {appointment.retinopathyAnalysis.prescribedAt && (
+                        <p className='mt-3 text-xs text-gray-500'>
+                          Prescribed on {formatPrescriptionDate(appointment.retinopathyAnalysis.prescribedAt)} at {formatPrescriptionTime(appointment.retinopathyAnalysis.prescribedAt)}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {canCancelAppointment(appointment) && (
                     <div>
                       <button
                         type='button'
