@@ -1,0 +1,27 @@
+<svg width="800" height="300" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="swooshGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#b19cd9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6a4ea1;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="irisGrad" cx="50%" cy="50%" r="50%" fx="60%" fy="40%">
+      <stop offset="0%" style="stop-color:#4b3a8a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e144a;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+
+  <path d="M120,280 C60,280 20,220 20,150 C20,80 80,20 160,20 C230,20 280,60 300,110" 
+        fill="none" stroke="url(#swooshGrad)" stroke-width="22" stroke-linecap="round" />
+  <path d="M40,170 C30,220 60,260 120,280 C110,240 100,210 50,180 Z" fill="url(#swooshGrad)" />
+
+  <path d="M30,150 C30,150 100,70 180,70 C260,70 330,150 330,150 C330,150 260,230 180,230 C100,230 30,150 30,150 Z" 
+        fill="none" stroke="#5d2e8c" stroke-width="15" />
+
+  <circle cx="180" cy="150" r="55" fill="url(#irisGrad)" />
+  <circle cx="180" cy="150" r="22" fill="#000" />
+  <circle cx="200" cy="130" r="8" fill="#fff" />
+
+  <text x="360" y="175" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="95" fill="#5d2e8c" letter-spacing="-2">MediXpert</text>
+
+  <text x="365" y="235" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#a0a0a0" letter-spacing="6">EYE &amp; VISION SPECIALISTS</text>
+</svg>
